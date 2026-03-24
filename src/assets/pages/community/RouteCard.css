@@ -1,0 +1,27 @@
+/* RouteCard.css */
+/* Main card design following system */
+
+.route-card {
+  background: white;
+  padding: 20px;
+  margin: 15px;
+
+  border: var(--border);
+  border-radius: var(--radius-lg);
+
+  box-shadow: 8px 8px 0px var(--secondary);
+
+  transition: all 0.3s ease;
+}
+
+.route-card:hover {
+  transform: rotate(-1deg) scale(1.02);
+}
+
+/* Floating vote area */
+.vote-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}

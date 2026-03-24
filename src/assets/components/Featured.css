@@ -1,0 +1,86 @@
+.featured-wrapper {
+  position: relative;
+  padding: 0 60px;
+}
+
+.featured-scroll {
+  display: flex;
+  gap: 30px;
+  overflow-x: auto;
+
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+}
+
+.featured-scroll::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+/* New wrapper clips shadows per card */
+.dest-card-wrapper {
+  /* size fits content */
+  min-width: 210px; /* slightly wider than dest-card (200px + padding) */
+  overflow: hidden;
+  border-radius: 16px; /* same radius as card */
+  /* prevents shadows from overflowing outside */
+}
+
+/* Actual card styles */
+.dest-card {
+  background: white;
+  border: var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  transition: all 0.2s ease;
+
+  /* fill the wrapper fully */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.dest-card:hover {
+  /* only vertical lift and slight scale */
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: var(--shadow-lg);
+}
+
+.dest-img {
+  height: 120px;
+  background: #ddd;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+/* Arrows */
+.scroll-btn {
+  position: absolute;
+  top: 40%;
+  z-index: 2;
+  background: var(--white);
+  border: var(--border);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 24px;
+  line-height: 30px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: var(--shadow);
+  transition: background-color 0.3s ease;
+}
+
+.scroll-btn:hover {
+  background: var(--blue);
+  color: white;
+  box-shadow: var(--shadow-lg);
+}
+
+.left {
+  left: 0;
+}
+
+.right {
+  right: 0;
+}

@@ -1,0 +1,24 @@
+/* SearchBar.css */
+/* Matches design system input style */
+
+.search-container {
+  padding: 20px;
+  text-align: center;
+}
+
+.search-input {
+  width: 90%;
+  max-width: 400px;
+  padding: 12px;
+
+  border: var(--border);
+  border-radius: var(--radius-md);
+
+  box-shadow: 4px 4px 0px transparent;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 4px 4px 0px var(--accent);
+}

@@ -1,0 +1,69 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    #1E3A8A, /* deep blue */
+    #3B82F6, /* blue */
+    #EF4444  /* red */
+  );
+  border-bottom: 3px solid #1E293B;
+  box-shadow: 0 4px 0 #1E293B;
+  z-index: 1000;
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+}
+
+.nav-logo {
+  font-family: "Bebas Neue", sans-serif;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+}
+
+.nav-links a {
+  display: inline-block;
+  color: white;
+  font-weight: bold;
+  position: relative;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  padding: 4px 0;
+}
+
+/* subtle underline on hover */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  background: white;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+/* hover effect: lift + underline + color glow */
+.nav-links a:hover {
+  transform: translateY(-3px) scale(1.05);
+  color: #FACC15; /* yellow accent from palette */
+}
+
+.nav-links a:hover::after {
+  transform: scaleX(1);
+}

@@ -1,0 +1,30 @@
+.transport-divider {
+  overflow: hidden;
+  background: #1E293B;
+  padding: 20px 0;
+}
+
+.transport-track {
+  display: flex;
+  gap: 80px; /* 🔥 MORE SPACING */
+  font-size: 28px;
+  width: max-content;
+
+  animation: scrollLoop 20s linear infinite;
+}
+
+/* duplicate content effect */
+.transport-track span {
+  min-width: 40px;
+  text-align: center;
+}
+
+/* smooth infinite loop */
+@keyframes scrollLoop {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}

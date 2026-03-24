@@ -1,0 +1,19 @@
+.stats-row {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  text-align: center;
+}
+
+.pill {
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-weight: bold;
+}
+
+
+.blue { background: var(--blue); color: white; }
+.yellow { background: var(--yellow); }
+.red { background: var(--red); color: white; }
+.white { background: white; }

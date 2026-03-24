@@ -1,0 +1,17 @@
+/* About.css */
+
+.about {
+  padding-top: 90px;
+  padding: 20px;
+  text-align: center;
+}
+
+.about p {
+  max-width: 600px;
+  margin: auto;
+}
+/* About.css */
+
+.about {
+  padding-top: 120px; /* FIXED */
+}

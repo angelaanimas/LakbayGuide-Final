@@ -1,0 +1,12 @@
+/* Community.css */
+
+.community {
+  padding-top: 90px;
+  padding: 20px;
+}
+
+/* Adds playful spacing */
+.community h2 {
+  text-align: center;
+  margin-bottom: 10px;
+}

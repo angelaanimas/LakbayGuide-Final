@@ -1,0 +1,74 @@
+.footer {
+  background: #1E293B;
+  color: white;
+  padding-top: 50px;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+}
+
+/* NAV LINKS */
+.footer-links a {
+  color: white;
+  text-decoration: none;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* underline animation */
+.footer-links a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: #38BDF8;
+  transition: width 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #38BDF8;
+  transform: translateY(-3px);
+}
+
+.footer-links a:hover::after {
+  width: 100%;
+}
+
+/* EMAIL ONLY */
+.footer .email {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.footer .email:hover {
+  color: #38BDF8;
+  transform: translateY(-3px);
+  text-decoration: underline;
+}
+
+/* NO hover effects for other text */
+.footer-content h3,
+.footer-content p:not(.email) {
+  transition: none;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid #ffffff30;
+  margin-top: 30px;
+}
