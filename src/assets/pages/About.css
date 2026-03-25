@@ -1,17 +1,274 @@
-/* About.css */
+/* PAGE LAYOUT */
+.about-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
 
-.about {
-  padding-top: 90px;
-  padding: 20px;
+.about-content {
+  flex: 1;
+  padding-top: 40px;
+  position: relative; /* ✅ ADDED for decor */
+}
+
+/* HERO */
+.about-hero {
   text-align: center;
+  max-width: 700px;
+  margin: 0 auto 80px auto; /* ✅ INCREASED spacing */
 }
 
-.about p {
-  max-width: 600px;
-  margin: auto;
+/* GRID */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px; /* ✅ INCREASED */
+  margin-bottom: 100px; /* ✅ INCREASED */
 }
-/* About.css */
 
-.about {
-  padding-top: 120px; /* FIXED */
+/* CARD */
+.about-card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  border: var(--border);
+  box-shadow: var(--shadow);
+  transition: all 0.25s ease;
+}
+
+.about-card:hover {
+  transform: rotate(-1deg) scale(1.05); /* ✅ UPDATED HOVER */
+  box-shadow: var(--shadow-lg);
+}
+
+/* TEAM */
+.team-section {
+  text-align: center;
+  margin-bottom: 120px; /* ✅ FIX FOOTER SPACE */
+}
+
+.team-title {
+  margin-bottom: 40px;
+}
+
+/* HACKER */
+.team-top {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 50px;
+}
+
+/* GRID */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+/* CARD */
+.team-card {
+  position: relative; /* ✅ for sticker */
+  background: white;
+  border: var(--border);
+  border-radius: 20px;
+  padding: 20px;
+
+  box-shadow: var(--shadow);
+  transition: all 0.25s ease;
+  cursor: pointer; /* ✅ ADDED */
+}
+
+.team-card:hover {
+  transform: rotate(-2deg) scale(1.05); /* ✅ FUN HOVER */
+  box-shadow: var(--shadow-lg);
+}
+
+.team-card:nth-child(2) .sticker {
+  background: var(--blue);
+}
+
+.team-card:nth-child(3) .sticker {
+  background: var(--red);
+}
+
+/* IMAGE */
+.team-img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  background: #ddd;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+/* ROLE */
+.role {
+  color: var(--blue);
+  font-weight: bold;
+}
+
+/* CLICK HINT */
+.click-hint {
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+/* STICKER */
+.sticker {
+  width: 30px;
+  height: 30px;
+  background: var(--yellow);
+  border-radius: 50%;
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  border: 2px solid #1E293B;
+}
+
+/* VARIANTS */
+.team-card:nth-child(2) .sticker {
+  background: var(--blue);
+}
+
+.team-card:nth-child(3) .sticker {
+  background: var(--red);
+}
+
+/* SCROLL ANIMATION */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.6s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* DECOR */
+.about-page::before {
+  content: "";
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  background: var(--yellow);
+  border-radius: 50%;
+  opacity: 0.15;
+  top: 150px;
+  left: -80px;
+}
+
+.about-page::after {
+  content: "";
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: var(--red);
+  border-radius: 50%;
+  opacity: 0.15;
+  bottom: 150px;
+  right: -60px;
+}
+
+.about-content::after {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: var(--blue);
+  border-radius: 20px;
+  opacity: 0.1;
+  top: 400px;
+  right: 100px;
+}
+
+/* FORMAL CARD (NEW) */
+.about-card.formal {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  border: var(--border);
+
+  box-shadow: var(--shadow);
+  transition: all 0.2s ease;
+}
+
+/* ✅ MORE PROFESSIONAL HOVER */
+.about-card.formal:hover {
+  transform: translateY(-4px);
+  box-shadow: 8px 8px 0px #1E293B;
+}
+
+/* TEAM CARD BASE */
+.team-card {
+  position: relative;
+  background: white;
+  border: var(--border);
+  border-radius: 20px;
+  padding: 20px;
+
+  box-shadow: var(--shadow);
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+/* KEEP FUN HOVER */
+.team-card:hover {
+  transform: rotate(-2deg) scale(1.05);
+  box-shadow: var(--shadow-lg);
+}
+
+/* CONTACT */
+.contact {
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.contact a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.contact a:hover {
+  text-decoration: underline;
+}
+
+/* ===== UNIQUE STICKERS ===== */
+
+/* Hacker */
+.team-card.hacker .sticker {
+  background: var(--yellow);
+  top: -10px;
+  right: -10px;
+}
+
+/* Hipster */
+.team-card.hipster .sticker {
+  background: var(--blue);
+  bottom: -10px;
+  right: -10px;
+}
+
+/* Hustler */
+.team-card.hustler .sticker {
+  background: var(--red);
+  bottom: -10px;
+  right: -10px;
+}
+
+/* Hound */
+.team-card.hound .sticker {
+  background: #10B981; /* green */
+  bottom: -10px;
+  right: -10px;
+}
+
+/* STICKER BASE */
+.sticker {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  position: absolute;
+  border: 2px solid #1E293B;
 }

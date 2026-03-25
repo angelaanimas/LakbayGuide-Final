@@ -1,0 +1,96 @@
+/* PAGE */
+.explore-page {
+  text-align: center;
+}
+
+/* HERO */
+.explore-hero {
+  padding: 60px 20px;
+}
+
+/* SEARCH */
+.search-container {
+  position: relative;
+  max-width: 500px;
+  margin: 20px auto;
+}
+
+.search-container input {
+  width: 100%;
+  padding: 14px 50px;
+  border-radius: 999px;
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+
+/* ICONS */
+.search-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.filter-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+/* ✅ FILTER DROPDOWN (NEW) */
+.filter-dropdown {
+  position: absolute;
+  right: 0;
+  top: 110%;
+  background: white;
+  border: var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.filter-dropdown p {
+  margin: 5px 0;
+  cursor: pointer;
+}
+
+/* DESTINATIONS */
+.explore-destinations {
+  margin-top: 40px;
+  margin-bottom: 100px; /* ✅ FIXED SPACING */
+}
+
+/* GRID */
+.dest-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* CARD */
+.dest-card {
+  background: white;
+  border: var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  cursor: pointer;
+
+  box-shadow: var(--shadow);
+  transition: all 0.2s ease;
+}
+
+.dest-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* IMAGE */
+.dest-img {
+  height: 120px;
+  background: #ddd;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}

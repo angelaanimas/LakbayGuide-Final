@@ -8,16 +8,21 @@ export default function Navbar() {
     <div className="navbar">
       <div className="nav-inner">
 
-        {/* LOGO REDIRECT */}
-        <h2 style={{ cursor: "pointer", color: "white" }} onClick={() => navigate("/")}>
+        {/* LOGO */}
+        <h2
+          className="nav-logo"
+          onClick={() => navigate("/")}
+        >
           🚍 LAKBAYGUIDE
         </h2>
 
         {/* LINKS */}
         <div className="nav-links">
           <Link to="/">Home</Link>
-          <Link to="/community">Routes</Link>
+          <Link to="/explore">Explore</Link> {/* ✅ UPDATED */}
+          <Link to="/community">Community</Link>
           <Link to="/about">About</Link>
+          <Link to="/contact">Contact</Link> {/* ✅ ADDED */}
         </div>
 
       </div>
