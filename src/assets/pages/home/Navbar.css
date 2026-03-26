@@ -67,3 +67,28 @@
 .nav-links a:hover::after {
   transform: scaleX(1);
 }
+
+.burger-wrapper {
+  position: relative;
+}
+
+.burger {
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* ✅ FIXED GAP (was too far before) */
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: 35px; /* FIXED distance */
+
+  background: white;
+  border: var(--border);
+  border-radius: 10px;
+  padding: 12px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}

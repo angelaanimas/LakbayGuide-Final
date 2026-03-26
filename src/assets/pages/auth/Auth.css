@@ -1,0 +1,86 @@
+/* COLOR SYSTEM */
+:root {
+  --green: #6eff00;
+  --pink: #ff26b9;
+  --yellow: #ffff00;
+  --black: #000000;
+  --white: #ffffff;
+}
+
+/* PAGE BACKGROUND */
+.auth-page {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--black), var(--yellow), var(--black));
+}
+
+/* CARD */
+.auth-card {
+  width: 100%;
+  max-width: 380px;
+  padding: 30px;
+  background: var(--black);
+  border-radius: 20px;
+
+  box-shadow: 8px 8px 0px var(--pink);
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* TITLE */
+.auth-card h2 {
+  color: var(--pink);
+  text-align: center;
+}
+
+/* INPUT */
+.auth-card input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 2px solid var(--yellow);
+
+  background: var(--black);
+  color: var(--white);
+
+  box-sizing: border-box;
+}
+
+/* PASSWORD ICON */
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper span {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: var(--white);
+}
+
+/* BUTTON */
+.auth-card button {
+  padding: 12px;
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--black);
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ERROR */
+.auth-error {
+  background: var(--pink);
+  color: var(--black);
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: center;
+}

@@ -17,9 +17,11 @@ export default function Footer() {
 
         {/* CENTER */}
         <div className="footer-links">
-          <Link to="/">Home</Link>
-          <Link to="/community">Routes</Link>
-          <Link to="/about">About</Link>
+        <Link to="/">Home</Link> 
+        <Link to="/explore">Explore</Link> 
+        <Link to="/community">Community</Link>
+        <Link to="/about">About</Link>
+        <Link to="/contact">Contact</Link>
         </div>
 
         {/* RIGHT */}

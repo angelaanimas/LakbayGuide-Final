@@ -1,10 +1,10 @@
-// Explore.jsx
 import "./Explore.css";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import Footer from "./home/Footer.jsx";
-import SearchBar from "../pages/community/SearchBar.jsx";
+import { collection, onSnapshot } from "firebase/firestore";
+import { db } from "../../firebase.js";
 
 export default function Explore() {
   const navigate = useNavigate();
@@ -13,32 +13,55 @@ export default function Explore() {
   const [filterOpen, setFilterOpen] = useState(false);
   const [filter, setFilter] = useState("all");
 
-  const destinations = [
-    { name: "Mall of Asia", fare: 50, time: 45, votes: 120 },
-    { name: "Intramuros", fare: 40, time: 50, votes: 90 },
-    { name: "Rizal Park", fare: 35, time: 40, votes: 80 },
-    { name: "National Museum", fare: 30, time: 35, votes: 75 },
-    { name: "Cubao", fare: 20, time: 25, votes: 60 },
-    { name: "BGC", fare: 60, time: 50, votes: 110 },
-  ];
+  const [posts, setPosts] = useState([]);
 
-  // 🔍 SEARCH (REAL-TIME)
-  const filteredSearch = destinations.filter((d) =>
+  // 🔥 REALTIME POSTS
+  useEffect(() => {
+    const unsub = onSnapshot(collection(db, "posts"), snap => {
+      setPosts(snap.docs.map(d => d.data()));
+    });
+
+    return () => unsub();
+  }, []);
+
+  // 🔥 BUILD DESTINATIONS FROM COMMUNITY
+  const routeMap = {};
+
+  posts.forEach(p => {
+    if (!p.route) return;
+
+    if (!routeMap[p.route]) {
+      routeMap[p.route] = {
+        name: p.route,
+        fare: 30, // temp placeholder
+        time: 40, // temp placeholder
+        votes: 0,
+        count: 0
+      };
+    }
+
+    routeMap[p.route].votes += p.votes || 0;
+    routeMap[p.route].count += 1;
+  });
+
+  const destinations = Object.values(routeMap);
+
+  // 🔍 SEARCH
+  const suggestions = destinations.filter((d) =>
     d.name.toLowerCase().includes(search.toLowerCase())
   );
 
-  // ⚙️ FILTER
-  const sorted = [...filteredSearch].sort((a, b) => {
+  // 🔥 SORTING (SMART)
+  const sorted = [...suggestions].sort((a, b) => {
     if (filter === "cheapest") return a.fare - b.fare;
     if (filter === "fastest") return a.time - b.time;
-    if (filter === "popular") return b.votes - a.votes;
-    return 0;
+    if (filter === "popular") return (b.votes + b.count) - (a.votes + a.count);
+    return (b.votes + b.count) - (a.votes + a.count);
   });
 
   return (
     <div className="page explore-page">
 
-      {/* HERO */}
       <section className="explore-hero">
         <div className="container hero-inner">
 
@@ -48,12 +71,14 @@ export default function Explore() {
 
             <span className="search-icon">🔍</span>
 
-            <SearchBar
+            <input
+              className="search-input"
+              placeholder="Saan ka pupunta?"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
 
-            {/* FILTER BUTTON */}
+            {/* FILTER */}
             <div className="filter-wrapper">
               <button
                 className="filter-btn"
@@ -62,7 +87,6 @@ export default function Explore() {
                 ⚙️
               </button>
 
-              {/* DROPDOWN */}
               {filterOpen && (
                 <div className="filter-dropdown">
                   <div onClick={() => setFilter("popular")}>🔥 Popular</div>
@@ -72,20 +96,29 @@ export default function Explore() {
               )}
             </div>
 
+            {/* AUTOCOMPLETE */}
+            {search && suggestions.length > 0 && (
+              <div className="autocomplete-box">
+                {suggestions.map((s, i) => (
+                  <div key={i} onClick={() => setSearch(s.name)}>
+                    {s.name}
+                  </div>
+                ))}
+              </div>
+            )}
+
           </div>
 
         </div>
       </section>
 
-      {/* RESULTS */}
       <section className="explore-destinations container">
 
         {sorted.length > 0 ? (
           <>
-            <h2 className="center">Popular Destinations</h2>
+            <h2 className="center">🔥 Trending Destinations</h2>
 
             <div className="dest-grid">
-
               {sorted.map((place, i) => (
                 <div
                   key={i}
@@ -95,17 +128,17 @@ export default function Explore() {
                   }
                 >
                   <div className="dest-img"></div>
-
                   <h3>{place.name}</h3>
-                  <p>₱{place.fare} • {place.time} mins</p>
+                  <p>
+                    {place.count} discussions • {place.votes} votes
+                  </p>
                 </div>
               ))}
-
             </div>
           </>
         ) : (
           <div className="no-results center">
-            😵 No routes found. Try another destination!
+            🚫 No results. Try another destination!
           </div>
         )}
 

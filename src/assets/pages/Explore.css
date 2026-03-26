@@ -178,3 +178,112 @@
 .filter-dropdown div:hover {
   background: #f3f3f3;
 }
+
+.explore-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.explore-destinations {
+  flex: 1;
+  padding-bottom: 60px;
+}
+
+/* SEARCH */
+.explore-search {
+  position: relative;
+  max-width: 420px;
+  margin: 20px auto;
+}
+
+.search-input {
+  width: 100%;
+  padding: 14px 45px;
+  border-radius: 999px;
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+
+.search-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* FILTER */
+.filter-wrapper {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.filter-btn {
+  border-radius: 50%;
+  padding: 6px;
+  border: var(--border);
+  background: white;
+  cursor: pointer;
+}
+
+.filter-dropdown {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  background: white;
+  border: var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+.filter-dropdown div {
+  padding: 8px;
+  cursor: pointer;
+}
+
+/* AUTOCOMPLETE */
+.autocomplete-box {
+  position: absolute;
+  top: 50px;
+  width: 100%;
+  background: white;
+  border: var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+.autocomplete-box div {
+  padding: 10px;
+  cursor: pointer;
+}
+
+.autocomplete-box div:hover {
+  background: #f5f5f5;
+}
+
+/* DESTINATIONS */
+.dest-grid {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.dest-card {
+  width: 220px;
+  padding: 16px;
+  background: white;
+  border: var(--border);
+  border-radius: 16px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.dest-img {
+  height: 120px;
+  background: #ddd;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
