@@ -13,7 +13,7 @@ import Footer from "./home/Footer.jsx";
 
 export default function Home() {
   return (
-    <div className="page">
+    <div className="home-page">
 
       {/* HERO */}
       <div className="pop">

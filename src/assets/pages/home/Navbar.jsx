@@ -1,10 +1,8 @@
-// Navbar.jsx (FINAL FIXED)
 import "./Navbar.css";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 
 export default function Navbar() {
-
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
 
@@ -20,23 +18,24 @@ export default function Navbar() {
     <div className="navbar">
       <div className="nav-inner">
 
-        {/* LOGO */}
-        <h2 className="nav-logo" onClick={() => navigate("/")}>
-          🚍 LAKBAYGUIDE
-        </h2>
-
-        {/* MAIN NAV */}
-        <div className="nav-links">
-          <Link to="/">Home</Link>
-          <Link to="/explore">Explore</Link>
-          <Link to="/community">Community</Link>
-          <Link to="/about">About</Link>
-          {/*<Link to="/contact">Contact</Link> */}
+        {/* 🔥 ICON ONLY */}
+        <div className="nav-logo" onClick={() => navigate("/")}>
+          <img src="/LG-icon.png" alt="logo" />
         </div>
 
-        {/* ACCOUNT MENU */}
+        {/* NAV LINKS */}
+        <div className="nav-links">
+          <NavLink to="/">Home</NavLink>
+          <NavLink to="/explore">Explore</NavLink>
+          <NavLink to="/community">Community</NavLink>
+          <NavLink to="/about">About</NavLink>
+        </div>
+
+        {/* BURGER */}
         <div className="burger-wrapper">
-          <div className="burger" onClick={() => setOpen(!open)}>☰</div>
+          <div className="burger" onClick={() => setOpen(!open)}>
+            ☰
+          </div>
 
           {open && (
             <div className="dropdown-menu">
@@ -52,18 +51,18 @@ export default function Navbar() {
                     👤 {user}
                   </div>
 
-                  {/* ✅ PROFILE PAGE */}
                   <button onClick={() => navigate("/profile")}>
                     My Activity
                   </button>
 
-                  <button onClick={logout}>Logout</button>
+                  <button className="logout-btn" onClick={logout}>
+                    Logout
+                  </button>
                 </>
               )}
 
             </div>
           )}
-
         </div>
 
       </div>

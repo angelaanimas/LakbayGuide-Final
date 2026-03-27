@@ -1,86 +1,109 @@
+/* ===== FEATURED SECTION ===== */
+
+.featured-section {
+  padding: 80px 0;
+}
+
+/* ===== WRAPPER ===== */
+
 .featured-wrapper {
   position: relative;
   padding: 0 60px;
 }
+
+/* ===== SCROLL ===== */
 
 .featured-scroll {
   display: flex;
   gap: 30px;
   overflow-x: auto;
 
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE 10+ */
+  scrollbar-width: none;
 }
 
 .featured-scroll::-webkit-scrollbar {
-  display: none; /* Chrome, Safari */
+  display: none;
 }
 
-/* New wrapper clips shadows per card */
-.dest-card-wrapper {
-  /* size fits content */
-  min-width: 210px; /* slightly wider than dest-card (200px + padding) */
+/* ===== CARD WRAPPER ===== */
+
+.featured-card-wrapper {
+  min-width: 210px;
   overflow: hidden;
-  border-radius: 16px; /* same radius as card */
-  /* prevents shadows from overflowing outside */
+  border-radius: 16px;
 }
 
-/* Actual card styles */
-.dest-card {
-  background: white;
-  border: var(--border);
+/* ===== CARD ===== */
+
+.featured-card {
+  background: #ffffff;
+  color: #151312;
+
   border-radius: 16px;
   padding: 16px;
-  box-shadow: var(--shadow);
-  transition: all 0.2s ease;
 
-  /* fill the wrapper fully */
-  width: 100%;
-  box-sizing: border-box;
+  border: 2px solid var(--primary);
+
+  box-shadow:
+    4px 4px 0px var(--secondary),
+    0 6px 16px rgba(0,0,0,0.08);
+
+  transition: all 0.25s ease;
 }
 
-.dest-card:hover {
-  /* only vertical lift and slight scale */
-  transform: translateY(-5px) scale(1.03);
-  box-shadow: var(--shadow-lg);
+.featured-card:hover {
+  transform: translateY(-6px);
+
+  box-shadow:
+    6px 6px 0px var(--accent),
+    0 12px 24px rgba(0,0,0,0.12);
 }
 
-.dest-img {
+/* ===== IMAGE ===== */
+
+.featured-img {
   height: 120px;
   background: #ddd;
   border-radius: 12px;
   margin-bottom: 10px;
 }
 
-/* Arrows */
-.scroll-btn {
+/* ===== BUTTONS ===== */
+
+.featured-scroll-btn {
   position: absolute;
   top: 40%;
   z-index: 2;
-  background: var(--white);
-  border: var(--border);
+
+  background: var(--primary);
+  color: #151312;
+
   border-radius: 50%;
-  width: 32px;
-  height: 32px;
-  font-size: 24px;
-  line-height: 30px;
-  text-align: center;
+  width: 36px;
+  height: 36px;
+
+  border: none;
   cursor: pointer;
-  user-select: none;
-  box-shadow: var(--shadow);
-  transition: background-color 0.3s ease;
+
+  font-size: 20px;
+  box-shadow: 0 0 10px var(--primary);
 }
 
-.scroll-btn:hover {
-  background: var(--blue);
-  color: white;
-  box-shadow: var(--shadow-lg);
+.featured-scroll-btn:hover {
+  transform: scale(1.1);
 }
 
-.left {
-  left: 0;
+.featured-left { left: 0; }
+.featured-right { right: 0; }
+
+.featured-card-wrapper {
+  min-width: 210px;
+  overflow: hidden;
+  border-radius: 16px;
+
+  cursor: pointer; /* ✅ shows it's clickable */
 }
 
-.right {
-  right: 0;
+.featured-card-wrapper:active {
+  transform: scale(0.98);
 }

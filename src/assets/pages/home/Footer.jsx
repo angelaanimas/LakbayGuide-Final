@@ -1,40 +1,45 @@
 import "./Footer.css";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 export default function Footer() {
-  const year = new Date().getFullYear(); // ✅ gets current year
+  const navigate = useNavigate();
 
   return (
     <footer className="footer">
 
-      <div className="container footer-content">
+      <div className="footer-container">
 
         {/* LEFT */}
-        <div>
-          <h3>🚍 LakbayGuide</h3>
-          <p>Making commuting in Manila simple and stress-free.</p>
+        <div className="footer-left" onClick={() => navigate("/")}>
+          <img src="/LG-icon.png" alt="logo" />
+          <div className="footer-brand-text">
+            <h3>LakbayGuide</h3>
+            <p>Navigate Manila with clarity and confidence.</p>
+          </div>
         </div>
 
         {/* CENTER */}
         <div className="footer-links">
-        <Link to="/">Home</Link> 
-        <Link to="/explore">Explore</Link> 
-        <Link to="/community">Community</Link>
-        <Link to="/about">About</Link>
-         {/*<Link to="/contact">Contact</Link> */}
+          <h4>Navigate</h4>
+          <span onClick={() => navigate("/")}>Home</span>
+          <span onClick={() => navigate("/explore")}>Explore</span>
+          <span onClick={() => navigate("/community")}>Community</span>
+          <span onClick={() => navigate("/about")}>About</span>
         </div>
 
         {/* RIGHT */}
-        <div>
-          <p>Contact</p>
-          <p>Email: support@lakbayguide.ph</p>
+        <div className="footer-contact">
+          <h4>Contact</h4>
+          <p>Angela Animas</p>
+          <p>Ivan Batongbakal</p>
+          <p>Heaven Custodio</p>
+          <p>Erick Nito</p>
         </div>
 
       </div>
 
-      {/* COPYRIGHT */}
       <div className="footer-bottom">
-        © {year} LakbayGuide. All rights reserved.
+        © {new Date().getFullYear()} LakbayGuide. All rights reserved.
       </div>
 
     </footer>

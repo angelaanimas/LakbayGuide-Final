@@ -1,15 +1,16 @@
-/* ===== DESIGN SYSTEM ===== */
+/* ===== DESIGN SYSTEM (UPDATED PALETTE ONLY) ===== */
 
 :root {
-  --blue: #3B82F6;
-  --red: #EF4444;
-  --yellow: #FACC15;
-  --white: #FFFFFF;
-  --dark: #1E293B;
+  --primary: #6eff00;
+  --secondary: #ff26b9;
+  --accent: #fff100;
 
-  --border: 2px solid var(--dark);
-  --shadow: 4px 4px 0px var(--dark);
-  --shadow-lg: 6px 6px 0px var(--dark);
+  --white: #ffffff;
+  --dark: #151312;
+
+  --border: 2px solid var(--white);
+  --shadow: 4px 4px 0px var(--primary);
+  --shadow-lg: 6px 6px 0px var(--secondary);
 }
 
 /* ===== GLOBAL RESET ===== */
@@ -17,11 +18,11 @@
 body {
   margin: 0;
   font-family: "Inter", sans-serif;
-  color: var(--dark);
-  background: #FFFDF5;
+  color: var(--white);
+  background: var(--dark);
 
-  /* subtle pattern */
-  background-image: radial-gradient(#00000010 1px, transparent 1px);
+  /* subtle premium pattern */
+  background-image: radial-gradient(#ffffff12 1px, transparent 1px);
   background-size: 18px 18px;
 }
 
@@ -41,7 +42,7 @@ body {
   text-align: center;
 }
 
-/* ===== TYPOGRAPHY ===== */
+/* ===== TYPOGRAPHY (UNCHANGED) ===== */
 
 h1, h2, h3 {
   font-family: "Bebas Neue", sans-serif;
@@ -56,20 +57,32 @@ h1, h2, h3 {
   gap: 24px;
 }
 
-/* ===== BUTTON ===== */
+/* ===== BUTTON (PREMIUM FEEL) ===== */
+
+/* ===== BUTTON FIX FOR <Link> ===== */
 
 .btn {
-  background: var(--blue);
-  color: white;
+  display: inline-flex; /* 🔥 key fix */
+  align-items: center;
+  justify-content: center;
+
+  text-decoration: none; /* remove underline */
+  cursor: pointer;
+
+  background: var(--primary);
+  color: #151312;
+
   padding: 12px 20px;
   border-radius: 999px;
   border: var(--border);
+
   box-shadow: var(--shadow);
   font-weight: bold;
 
   position: relative;
   overflow: hidden;
-  transition: all 0.2s ease;
+
+  transition: all 0.25s ease;
 }
 
 .btn::after {
@@ -86,40 +99,47 @@ h1, h2, h3 {
 }
 
 .btn:hover {
-  transform: translate(-2px, -2px);
+  transform: translate(-3px, -3px);
   box-shadow: var(--shadow-lg);
 }
 
-/* ===== CARDS ===== */
+.btn:visited,
+.btn:active {
+  color: #151312;
+}
+
+/* ===== CARDS (GENERAL) ===== */
 
 .card {
-  background: var(--white);
-  border: var(--border);
+  background: transparent;
+  border: 2px solid var(--primary);
   border-radius: 16px;
   padding: 24px;
 
   box-shadow:
-    6px 6px 0px var(--dark),
-    12px 12px 20px rgba(0,0,0,0.08);
+    4px 4px 0px var(--secondary),
+    0 0 25px rgba(255,255,255,0.05);
 
-  transition: all 0.2s ease;
+  transition: all 0.25s ease;
 }
 
 .card:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: var(--shadow-lg);
+  transform: translate(-4px, -4px);
+  box-shadow:
+    6px 6px 0px var(--accent),
+    0 0 35px rgba(255,255,255,0.08);
 }
 
 /* ===== UTILITIES ===== */
 
 .shadow-pop {
-  box-shadow: 6px 6px 0px var(--dark);
+  box-shadow: 4px 4px 0px var(--primary);
 }
 
 /* ===== ANIMATIONS ===== */
 
 @keyframes popIn {
-  0% { transform: scale(0.8); opacity: 0; }
+  0% { transform: scale(0.85); opacity: 0; }
   100% { transform: scale(1); opacity: 1; }
 }
 
@@ -130,17 +150,19 @@ h1, h2, h3 {
 
 .delay-1 { animation-delay: 0.1s; }
 .delay-2 { animation-delay: 0.2s; }
-delay-3 { animation-delay: 0.3s; }
+.delay-3 { animation-delay: 0.3s; }
+
+/* smoother hover */
 
 .bounce:hover {
-  transform: translateY(-5px) scale(1.03);
+  transform: translateY(-6px) scale(1.04);
   transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
 }
 
 @keyframes wiggle {
   0% { transform: rotate(0deg); }
-  25% { transform: rotate(3deg); }
-  75% { transform: rotate(-3deg); }
+  25% { transform: rotate(2deg); }
+  75% { transform: rotate(-2deg); }
   100% { transform: rotate(0deg); }
 }
 
@@ -148,23 +170,22 @@ delay-3 { animation-delay: 0.3s; }
   animation: wiggle 0.3s ease;
 }
 
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* ===== HERO FIX (IMPORTANT) ===== */
+
+.section {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 0;
+  animation: fadeUp 0.6s ease;
 }
 
-/* ===== HERO (FULLSCREEN FIX) ===== */
+/* remove harsh alternating white backgrounds */
+.section:nth-child(even),
+.section:nth-child(odd) {
+  background: transparent;
+}
 
-/* ===== HERO (FULLSCREEN FIX) ===== */
-
-
-/* ===== HERO / DECOR ===== */
+/* ===== DECOR ===== */
 
 .decor,
 .decor-float {
@@ -172,13 +193,13 @@ delay-3 { animation-delay: 0.3s; }
   z-index: -1;
 }
 
-.decor { opacity: 0.6; }
-.decor-float { opacity: 0.4; }
+.decor { opacity: 0.5; }
+.decor-float { opacity: 0.3; }
 
 .circle-yellow {
   width: 180px;
   height: 180px;
-  background: var(--yellow);
+  background: var(--accent);
   border-radius: 50%;
   top: 80px;
   left: -60px;
@@ -187,7 +208,7 @@ delay-3 { animation-delay: 0.3s; }
 .circle-blue {
   width: 120px;
   height: 120px;
-  background: var(--blue);
+  background: var(--primary);
   border-radius: 50%;
   bottom: 50px;
   right: 50px;
@@ -198,13 +219,13 @@ delay-3 { animation-delay: 0.3s; }
 .blob-red,
 .blob-blue {
   border-radius: 50%;
-  filter: blur(60px);
+  filter: blur(70px);
 }
 
 .blob-red {
   width: 200px;
   height: 200px;
-  background: var(--red);
+  background: var(--secondary);
   top: 20%;
   right: 10%;
 }
@@ -212,68 +233,27 @@ delay-3 { animation-delay: 0.3s; }
 .blob-blue {
   width: 180px;
   height: 180px;
-  background: var(--blue);
+  background: var(--primary);
   bottom: 10%;
   left: 5%;
 }
 
-/* dotted background */
-
-.dots {
-  background-image: radial-gradient(#00000020 1px, transparent 1px);
-  background-size: 16px 16px;
-}
-
-/* ===== IMAGE EFFECT ===== */
-
-.hero-img {
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
-}
+/* ===== HERO IMAGE ===== */
 
 .hero-img:hover {
-  transform: rotate(-2deg) scale(1.03);
-  box-shadow: 10px 10px 0px var(--dark);
+  transform: rotate(-1deg) scale(1.04);
+  box-shadow: 10px 10px 0px var(--primary);
 }
 
-/* ===== SMALL COMPONENTS ===== */
-
-.pill {
-  transition: transform 0.3s ease;
-}
-
-.pill:hover {
-  transform: scale(1.1);
-}
+/* ===== HERO ACCENT ===== */
 
 .hero-accent {
   height: 60px;
-  background: linear-gradient(to bottom, transparent, #1E293B10);
+  background: linear-gradient(to bottom, transparent, #ffffff10);
 }
 
-/* ===== SECTIONS ===== */
+/* ===== REVEAL ===== */
 
-.section {
-  position: relative;
-  overflow: hidden;
-  padding: 80px 0;
-  animation: fadeUp 0.6s ease;
-}
-
-.section-sm { padding: 60px 0; }
-.section-lg { padding: 100px 0; }
-
-.section:nth-child(even) { background: #FFF7ED; }
-.section:nth-child(odd) { background: #FFFFFF; }
-
-.section::before,
-.section::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  opacity: 0.1;
-}
-
-/* SCROLL REVEAL */
 .reveal {
   opacity: 0;
   transform: translateY(40px);

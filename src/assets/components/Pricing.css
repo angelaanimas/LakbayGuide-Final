@@ -1,120 +1,129 @@
-/* Pricing.css - Creative Hover and Checks */
-.pricing-grid {
-  display: flex;
-  justify-content: center;
-  gap: 40px;
-  margin-top: 40px;
-}
+/* ===== BASE (UNCHANGED) ===== */
 
 .pricing-card {
-  min-width: 280px;
-  background: var(--white);
-  border: var(--border);
-  border-radius: 16px;
-  padding: 32px 24px;
+  margin: 20px 20px 0px 20px;
+  width: 230px;
+  height: 260px;
+
+  background: #ffffff;
+  color: #151312;
+
+  border: 2px solid var(--primary);
+  border-radius: 20px;
+
   box-shadow:
-    4px 4px 0px var(--dark),
-    8px 8px 15px rgba(0, 0, 0, 0.07);
-  transition: all 0.4s ease;
+    4px 4px 0px var(--secondary),
+    0 8px 20px rgba(0,0,0,0.1);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 20px;
   text-align: center;
+
+  transition: all 0.25s ease;
+
   position: relative;
-  overflow: hidden;
-  cursor: pointer;
 }
 
-/* Free plan hover: subtle lift */
-.pricing-card.free:hover {
-  transform: translateY(-5px) scale(1.03);
+/* ===== PREMIUM (MAIN FEATURE) ===== */
+
+.pricing-premium {
+  position: relative;
+
+  /* ✅ visually higher WITHOUT breaking layout */
+  top: -20px;
+
+  border-radius: 30px 10px 30px 10px;
+  border: 2px solid var(--accent);
+
   box-shadow:
-    6px 6px 0px var(--dark),
-    12px 12px 20px rgba(0, 0, 0, 0.1);
-  background: #fcfcfc;
+    0 0 25px var(--accent),
+    6px 6px 0px var(--secondary);
+}
+/* ===== PREMIUM HOVER ===== */
+
+.pricing-card:hover {
+  transform: translateY(-6px);
 }
 
-/* Premium plan hover: exaggerated, shining effect */
-.pricing-card.premium:hover {
-  transform: translateY(-12px) scale(1.1) rotate(-2deg);
+.pricing-premium:hover {
+  transform: translateY(-10px);
+
   box-shadow:
-    12px 12px 0px var(--blue),
-    20px 20px 40px rgba(59, 130, 246, 0.45),
-    0 0 15px var(--yellow),
-    0 0 30px var(--yellow55);
-  background: linear-gradient(135deg, #f0f8ff, #e0f0ff);
-  border-color: var(--blue);
+    0 0 40px var(--accent),
+    10px 10px 0px var(--secondary);
 }
 
-/* Typography */
+/* ===== BADGE ===== */
+
+.pricing-badge {
+  position: absolute;
+  top: -12px;
+  right: 10px;
+
+  background: var(--accent);
+  color: #151312;
+
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: bold;
+
+  border-radius: 999px;
+
+  box-shadow: 2px 2px 0px var(--secondary);
+}
+
+/* ===== FREE (SUBTLE) ===== */
+
+.pricing-free {
+  opacity: 0.9;
+}
+
+/* ===== TEXT ===== */
+
 .pricing-card h3 {
-  font-family: "Bebas Neue", sans-serif;
-  letter-spacing: 2px;
-  margin-bottom: 12px;
-  font-size: 1.8rem;
-  color: var(--dark);
+  font-size: 16px;
+  margin-bottom: 8px;
 }
 
 .pricing-card p {
-  font-size: 1.6rem;
-  margin-bottom: 20px;
+  font-size: 18px;
   font-weight: bold;
-  color: var(--dark);
+  margin-bottom: 16px;
 }
+
+/* ===== LIST ===== */
 
 .pricing-card ul {
   list-style: none;
   padding: 0;
   margin: 0;
-  font-size: 1.1rem;
-  color: var(--dark);
-  text-align: left;
-  max-width: 220px;
-  margin-left: auto;
-  margin-right: auto;
 }
 
-.pricing-card ul li {
-  margin-bottom: 10px;
-  line-height: 1.4;
-  position: relative;
-  padding-left: 25px;
-  transition: all 0.3s ease;
+.pricing-card li {
+  font-size: 13px;
+  margin-bottom: 8px;
 }
 
-/* Checkmark / cross per item explicitly */
-.pricing-card ul li.check::before {
-  content: "✔";
-  position: absolute;
-  left: 0;
-  color: var(--blue);
-  font-weight: bold;
+/* ===== CHECK / CROSS ===== */
+
+.check::before {
+  content: "✔ ";
+  color: var(--primary);
 }
 
-.pricing-card ul li.cross::before {
-  content: "❌";
-  position: absolute;
-  left: 0;
-  color: var(--red);
-  font-weight: bold;
+.cross::before {
+  content: "✖ ";
+  color: var(--secondary);
 }
 
-/* Premium card highlight initially */
-.pricing-card.premium {
-  transform: scale(1.08);
-  box-shadow:
-    8px 8px 0px var(--blue),
-    14px 14px 30px rgba(59, 130, 246, 0.4);
-  border-color: var(--blue);
-  background: #f0f8ff;
-}
-
-/* Responsive */
-@media (max-width: 700px) {
-  .pricing-grid {
-    flex-direction: column;
-    gap: 24px;
-  }
-
-  .pricing-card {
-    max-width: 320px;
-    margin: 0 auto;
-  }
+.pricing-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end; /* ✅ aligns bottoms cleanly */
+  gap: 30px;
+  margin-top: 40px;
+  flex-wrap: wrap;
 }

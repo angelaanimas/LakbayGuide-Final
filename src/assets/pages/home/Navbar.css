@@ -1,94 +1,192 @@
+/* ===== NAVBAR ===== */
+
 .navbar {
   position: fixed;
   top: 0;
   width: 100%;
-  background: linear-gradient(
-    90deg,
-    #1E3A8A, /* deep blue */
-    #3B82F6, /* blue */
-    #EF4444  /* red */
-  );
-  border-bottom: 3px solid #1E293B;
-  box-shadow: 0 4px 0 #1E293B;
+
+  background: rgba(21,19,18,0.9);
+  backdrop-filter: blur(10px);
+
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+
   z-index: 1000;
 }
+
+/* ===== INNER ===== */
 
 .nav-inner {
   max-width: 1200px;
   margin: auto;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
+
   padding: 14px 20px;
 }
 
-.nav-logo {
-  font-family: "Bebas Neue", sans-serif;
-  color: white;
-  font-size: 22px;
+/* ===== LOGO (ICON ONLY) ===== */
+
+.nav-logo img {
+  width:120px;   /* 🔥 bigger */
+  height: 90px;
+
   cursor: pointer;
+
+  filter: drop-shadow(0 0 6px rgba(110,255,0,0.5));
+
+  transition: transform 0.25s ease;
 }
+
+.nav-logo img:hover {
+  transform: scale(1.1);
+}
+
+/* ===== LINKS ===== */
 
 .nav-links {
   display: flex;
-  gap: 24px;
+  gap: 28px;
 }
 
 .nav-links a {
-  display: inline-block;
-  color: white;
-  font-weight: bold;
-  position: relative;
+  color: rgba(255,255,255,0.75);
   text-decoration: none;
-  transition: all 0.3s ease;
-  padding: 4px 0;
+
+  font-weight: 600;
+  position: relative;
+
+  transition: all 0.25s ease;
 }
 
-/* subtle underline on hover */
+/* 🔥 NEW UNDERLINE COLOR (NOT PRIMARY) */
+
 .nav-links a::after {
   content: "";
   position: absolute;
   left: 0;
-  bottom: -2px;
+  bottom: -4px;
+
   width: 100%;
   height: 2px;
-  background: white;
+
+  background: var(--accent); /* 🔥 changed */
+
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.3s ease;
+
+  transition: transform 0.25s ease;
 }
 
-/* hover effect: lift + underline + color glow */
 .nav-links a:hover {
-  transform: translateY(-3px) scale(1.05);
-  color: #FACC15; /* yellow accent from palette */
+  color: white;
+  transform: translateY(-2px);
 }
 
 .nav-links a:hover::after {
   transform: scaleX(1);
 }
 
-.burger-wrapper {
-  position: relative;
+/* ACTIVE (still primary) */
+
+.nav-links a.active {
+  color: var(--primary);
 }
+
+/* ===== BURGER WRAPPER (IMPORTANT FIX) ===== */
+
+.burger-wrapper {
+  position: relative; /* 🔥 anchors dropdown */
+}
+
+/* ===== BURGER ===== */
 
 .burger {
-  font-size: 22px;
+  font-size: 22px; /* slightly bigger */
+  color: white;
   cursor: pointer;
+
+  transition: all 0.2s ease;
 }
 
-/* ✅ FIXED GAP (was too far before) */
+.burger:hover {
+  transform: rotate(90deg);
+}
+
+/* ===== DROPDOWN (ALIGNED FIX) ===== */
+
 .dropdown-menu {
   position: absolute;
-  right: 0;
-  top: 35px; /* FIXED distance */
 
-  background: white;
-  border: var(--border);
-  border-radius: 10px;
-  padding: 12px;
+  top: 36px; /* 🔥 closer to icon */
+  right: 0;
+
+  width: 200px;
+
+  background: rgba(30,28,27,0.95);
+  backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+
+  padding: 14px;
 
   display: flex;
   flex-direction: column;
   gap: 10px;
+
+  box-shadow:
+    0 15px 40px rgba(0,0,0,0.6);
+
+  animation: dropdownFade 0.2s ease;
+}
+
+/* ===== PROFILE ===== */
+
+.profile-box {
+  font-size: 13px;
+  opacity: 0.7;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ===== BUTTONS ===== */
+
+.dropdown-menu button {
+  background: transparent;
+  border: none;
+  color: white;
+
+  padding: 8px;
+  text-align: left;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dropdown-menu button:hover {
+  background: rgba(255,255,255,0.08);
+  transform: translateX(4px);
+}
+
+/* LOGOUT */
+
+.logout-btn {
+  color: #ff4d4d;
+}
+
+/* ===== ANIMATION ===== */
+
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

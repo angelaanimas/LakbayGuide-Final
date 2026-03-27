@@ -5,7 +5,8 @@ import Home from "./assets/pages/Home.jsx";
 import Community from "./assets/pages/Community.jsx";
 import About from "./assets/pages/About.jsx";
 import Explore from "./assets/pages/Explore.jsx";
-import Contact from "./assets/pages/Contact.jsx";
+{/*import Contact from "./assets/pages/Contact.jsx"; */}
+import BackToTop from "./assets/pages/home/BackToTop.jsx";
 
 // ✅ NEW AUTH PAGES
 import Login from "./assets/pages/auth/Login.jsx";
@@ -46,8 +47,10 @@ export default function App() {
          <Route path="/profile" element={<Profile />} />
 
         <Route path="/route/:id" element={<RouteDetails />} />
+
       </Routes>
 
+        <BackToTop />
     </BrowserRouter>
   );
 }

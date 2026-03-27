@@ -1,17 +1,18 @@
 import "./Hero.css";
+import { Link } from "react-router-dom";
 
 export default function Hero() {
   return (
-    <section className="section-lg hero-wrapper dots">
+    <section className="section-lg home-hero-wrapper dots">
 
       {/* DECOR */}
       <div className="decor circle-yellow"></div>
       <div className="decor circle-blue"></div>
 
-      <div className="container hero">
+      <div className="container home-hero">
 
         {/* TEXT */}
-        <div className="hero-text pop">
+        <div className="home-hero-text pop">
 
           <div className="badge">COMMUTE MADE SIMPLE</div>
 
@@ -22,28 +23,29 @@ export default function Hero() {
             and real-world routes.
           </p>
 
-          <button className="btn bounce">
-            Explore Routes
-          </button>
+
+
+<Link to="/community" className="btn bounce">
+  Explore Community Tips
+</Link>
 
         </div>
 
         {/* IMAGE */}
-        <div className="hero-img shadow-pop pop">
+        <div className="home-hero-img shadow-pop pop">
 
-          <div className="img-box">
+          <div className="home-img-box">
             <img 
-              src="https://images.unsplash.com/photo-1706477003295-0d30152d0ccd?q=80&w=1632&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              src="https://images.unsplash.com/photo-1706477003295-0d30152d0ccd?q=80&w=1632&auto=format&fit=crop"
               alt="Manila commute"
-              className="hero-real-img"
+              className="home-hero-real-img"
             />
           </div>
 
         </div>
 
-        <div className="hero-accent"></div>
-          
       </div>
+
     </section>
   );
 }

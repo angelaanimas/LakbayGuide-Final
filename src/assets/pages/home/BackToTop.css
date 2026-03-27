@@ -1,0 +1,63 @@
+/* ===== BASE ===== */
+
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+
+  width: 48px;
+  height: 48px;
+
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+
+  /* 🔥 GLASS EFFECT */
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* subtle glow */
+  box-shadow:
+    0 0 12px rgba(255, 0, 242, 0.336);
+
+  transition: all 0.25s ease;
+
+  opacity: 0;
+  transform: translateY(20px);
+
+  z-index: 999;
+}
+
+/* ===== SHOW STATE ===== */
+
+.back-to-top.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== HOVER ===== */
+
+.back-to-top:hover {
+  background: rgba(255,255,255,0.15);
+
+  transform: translateY(-4px) scale(1.05);
+
+  box-shadow:
+    0 0 20px rgba(110,255,0,0.5),
+    0 0 30px rgba(255,38,185,0.2);
+}
+
+/* ===== ACTIVE (CLICK FEEL) ===== */
+
+.back-to-top:active {
+  transform: scale(0.95);
+}

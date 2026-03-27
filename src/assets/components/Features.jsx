@@ -1,22 +1,37 @@
+import "./Features.css";
+
 export default function Features() {
   return (
-    <section className="section">
-      <div className="container">
+    <section className="section features-section">
 
-        <h2 className="center">Why Use LakbayGuide?</h2>
+      <div className="container center">
 
-        <div className="grid-3">
+        <h2>WHY USE LAKBAYGUIDE?</h2>
 
-          <div className="card">Step-by-step routes</div>
-          <div className="card">Fare estimates</div>
-          <div className="card">Multiple route options</div>
-          <div className="card">Community tips</div>
-          <div className="card">Landmark-based guidance</div>
-          <div className="card">Time-saving paths</div>
+        <div className="features-grid">
+
+          <div className="features-card bounce">
+            <div className="features-icon">🗺️</div>
+            <h3>Step-by-Step Routes</h3>
+            <p>Clear commuting guides with real-world instructions.</p>
+          </div>
+
+          <div className="features-card bounce">
+            <div className="features-icon">💬</div>
+            <h3>Community Tips</h3>
+            <p>Learn from real commuters and updated discussions.</p>
+          </div>
+
+          <div className="features-card bounce">
+            <div className="features-icon">⚡</div>
+            <h3>Fast & Simple</h3>
+            <p>Quickly find routes without confusion or delays.</p>
+          </div>
 
         </div>
 
       </div>
+
     </section>
   );
 }

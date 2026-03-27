@@ -1,0 +1,144 @@
+/* ===== SECTION (DIVIDER STYLE) ===== */
+
+/* ===== TESTIMONIALS (DARK DIVIDER FINAL) ===== */
+
+.testimonials-section {
+  position: relative;
+  padding: 100px 0;
+
+  /* 🔥 FULL DARK (MATCHES SITE) */
+  background: #151312;
+
+  /* ✅ subtle separation (not distracting) */
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.04),
+    inset 0 -1px 0 rgba(255,255,255,0.04);
+
+  overflow: hidden;
+}
+
+/* ===== VERY SUBTLE GLOW (OPTIONAL DEPTH) ===== */
+
+.testimonials-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 0, 179, 0.2),
+    transparent 70%
+  );
+
+  pointer-events: none;
+}
+
+/* ===== KEEP CONTENT ABOVE ===== */
+
+.testimonials-section .container {
+  position: relative;
+  z-index: 2;
+}
+
+
+
+/* ===== KEEP YOUR EXISTING CARD STYLES ===== */
+
+
+/* ===== KEEP YOUR EXISTING CARD STYLES ===== */
+/* (no need to change your testimonials-card rules) */
+/* ===== FLOATING STARS ===== */
+
+.testimonials-section::before,
+.testimonials-section::after {
+  content: "✦ ✧ ✦ ✧ ✦";
+  position: absolute;
+  font-size: 22px;
+  letter-spacing: 10px;
+
+  color: var(--accent);
+  opacity: 0.2;
+
+  animation: floatStars 8s ease-in-out infinite;
+}
+
+.testimonials-section::before {
+  top: 20px;
+  left: 10%;
+}
+
+.testimonials-section::after {
+  bottom: 20px;
+  right: 10%;
+  animation-delay: 3s;
+}
+
+@keyframes floatStars {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
+}
+
+/* ===== GRID ===== */
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 50px;
+}
+
+/* ===== CARD (DIFFERENT SHAPE FROM FEATURES) ===== */
+
+.testimonials-card {
+  background: #151312;
+  border: 2px solid var(--accent);
+
+  /* 🔥 UNIQUE SHAPE */
+  border-radius: 30px 10px 30px 10px;
+
+  padding: 26px;
+  text-align: center;
+
+  transition: all 0.3s ease;
+
+  box-shadow: 0 0 20px rgba(255,241,0,0.2);
+
+  position: relative;
+}
+
+/* ===== SMALL STAR INSIDE CARD ===== */
+
+.testimonials-card::before {
+  content: "✦";
+  position: absolute;
+  top: 10px;
+  right: 14px;
+
+  font-size: 14px;
+  color: var(--accent);
+  opacity: 0.7;
+}
+
+/* ===== HOVER ===== */
+
+.testimonials-card:hover {
+  transform: translateY(-8px) rotate(1deg);
+
+  box-shadow:
+    0 0 35px var(--accent),
+    6px 6px 0px var(--secondary);
+}
+
+/* ===== TEXT ===== */
+
+.testimonials-card p {
+  font-size: 14px;
+  margin-bottom: 14px;
+  line-height: 1.6;
+}
+
+.testimonials-card h4 {
+  font-size: 13px;
+  opacity: 0.7;
+}
