@@ -140,7 +140,3 @@ const getBestRoute = (routes) => {
     </div>
   );
 }
-
-console.log("FROM:", from);
-console.log("ROUTES:", routes);
-console.log("AVAILABLE:", routes?.filter(r => r.from === from));
