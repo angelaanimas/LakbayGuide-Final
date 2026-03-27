@@ -10,6 +10,45 @@
   max-width: 1300px;
   margin: 0 auto;
   padding: 30px 40px 120px;
+  min-height: 70vh;
+  transition: all 0.3s ease;
+}
+
+/* ===== LAYOUT ===== */
+.community-layout {
+  display: flex;
+  gap: 20px;
+}
+
+/* ===== LEFT FEATURED ===== */
+.top-tips {
+  width: 260px;
+  padding: 15px;
+  border-right: 2px solid lightsteelblue;
+}
+
+.top-tips h3 {
+  margin-bottom: 10px;
+}
+
+.top-tips-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.top-tip-item {
+  padding: 10px 0;
+  border-bottom: 2px solid lightsteelblue;
+}
+
+.top-tip-item:last-child {
+  border-bottom: none;
+}
+
+/* ===== MAIN CONTENT ===== */
+.community-main {
+  flex: 1;
 }
 
 /* ===== FILTER BAR ===== */
@@ -40,65 +79,74 @@
 /* ===== CREATE POST ===== */
 .create-post {
   margin: 30px auto;
-  width: 100%;
   max-width: 800px;
-
   display: flex;
   flex-direction: column;
   gap: 14px;
-
   background: var(--white);
-  border: 2px solid var(--blue); /* premium border */
+  border: 2px solid var(--blue);
   border-radius: 18px;
   padding: 22px;
-
-  box-shadow:
-    6px 6px 0px var(--dark),
-    12px 12px 20px rgba(0,0,0,0.08);
-  transition: all 0.3s ease;
+  box-shadow: 6px 6px 0px var(--dark),
+              12px 12px 20px rgba(0,0,0,0.08);
 }
 
-/* premium dropdown design */
-.create-post select {
-  width: 100%;
-  padding: 14px 16px;
+/* DROPDOWN */
+.select-dropdown {
+  padding: 12px 16px;
   border-radius: 12px;
   border: 2px solid var(--blue);
   background: #f0f4ff;
-  font-size: 14px;
+
+   font-family: "Inter", sans-serif;
   font-weight: 500;
-  color: #1f2937;
+  font-size: 14px;
+
+  box-sizing: var(--shadow);
   cursor: pointer;
-  transition: all 0.3s;
+  transition: all 0.2s ease;
+
   appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  position: relative;
 }
 
-.create-post select:hover {
+.select-dropdown:hover {
+  transform: translate(-2px,-2px);
+  box-shadow: var(--shadow-lg);
   background: #e0e7ff;
-  border-color: var(--dark);
+  transform: translateY(-1px);
 }
 
-.create-post select:focus {
+.select-dropdown:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+}
+/* TEXTAREA */
+
+.create-post textarea{
+  height: 100px;
+  margin: 15px;
+}
+.create-post textarea,
+.add-comment input {
+  width: 95%;
+  border-radius: 14px;
+  border: 2px solid #d1d5db;
+  background: #f9fafb;
+  font-size: 14px;
+
+  transition: all 0.25s ease;
+}
+
+.create-post textarea:focus,
+.add-comment input:focus {
   outline: none;
   border-color: var(--blue);
-  box-shadow: 0 0 10px rgba(0, 112, 243, 0.3);
+  background: white;
+
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
 }
 
-/* create post textarea */
-.create-post textarea {
-  width: 100%;
-  height: 90px;
-  border-radius: 10px;
-  border: var(--border);
-  padding: 12px;
-  box-sizing: border-box;
-  resize: none;
-}
-
-/* post button */
+/* BUTTON */
 .create-post button {
   align-self: flex-end;
   padding: 10px 22px;
@@ -118,33 +166,27 @@
 
 /* ===== POST CARD ===== */
 .post-card {
-  width: 100%;
   max-width: 1100px;
   margin: 0 auto 28px;
-
   padding: 24px;
-
   background: var(--white);
-  border: 2px solid #cbd5e1; /* subtle separation */
+  border: 2px solid #cbd5e1;
   border-radius: 18px;
-
-  box-shadow:
-    6px 6px 0px var(--dark),
-    12px 12px 20px rgba(0,0,0,0.08);
+  box-shadow: 6px 6px 0px var(--dark),
+              12px 12px 20px rgba(0,0,0,0.08);
   transition: all 0.3s ease;
+  position: relative;
 }
 
-/* collapsible wrapper */
-.post-collapsed .post-content,
-.reply-collapsed .comment-body {
-  display: none;
+.post-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lg);
 }
 
-/* ===== VOTE + CONTENT ===== */
+/* ===== VOTE ===== */
 .vote-row {
   display: flex;
   gap: 16px;
-  align-items: flex-start;
 }
 
 .vote-box {
@@ -159,34 +201,57 @@
   border: none;
   cursor: pointer;
   font-size: 16px;
-  transition: all 0.2s;
 }
 
-.vote-box button.active {
-  color: orange;
-  font-weight: bold;
+.active-vote {
+  background: var(--blue);
+  color: white;
+  border-radius: 6px;
+  transform: scale(1.1);
 }
 
 .vote-box span {
   font-weight: bold;
 }
 
-/* ===== POST CONTENT ===== */
-.post-content {
-  flex: 1;
-}
-
+/* ===== POST META ===== */
 .post-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  cursor: pointer; /* for collapse click */
 }
 
 .post-meta {
   display: flex;
   align-items: center;
   gap: 10px;
+  padding-right: 50px;
+}
+
+.post-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+
+.post-meta small,
+.comment small {
+  font-size: 11px;
+  opacity: 0.6;
+}
+
+.post-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.post-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
 }
 
 .route-tag {
@@ -194,6 +259,11 @@
   padding: 4px 10px;
   border-radius: 999px;
   font-size: 12px;
+}
+
+.route-tag.clickable:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow);
 }
 
 /* ===== COMMENTS ===== */
@@ -208,48 +278,24 @@
   border-left: 3px solid var(--blue);
   background: #f8fafc;
   border-radius: 10px;
-  padding: 6px;
-}
-
-/* nested replies */
-.comment.reply {
-  margin-left: 40px;
-  border-left-color: var(--dark);
-}
-
-.comment .vote-box {
-  min-width: 40px;
+  padding: 8px;
+  position: relative;
 }
 
 .comment-body {
   flex: 1;
-  background: #f8fafc;
-  padding: 12px;
-  border-radius: 10px;
+  padding: 10px;
 }
 
 .comment-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  cursor: pointer; /* for collapse click */
 }
 
-.comment-body p {
-  margin: 6px 0;
-  font-size: 14px;
-  color: black;
-}
-
-.comment-votes button {
-  border: none;
-  background: none;
-  cursor: pointer;
-}
-
-.comment-votes span {
-  font-weight: bold;
-  font-size: 13px;
+.comment small {
+  font-size: 11px;
+  opacity: 0.6;
 }
 
 /* ===== ADD COMMENT ===== */
@@ -257,83 +303,185 @@
   display: flex;
   gap: 10px;
   margin-top: 10px;
+  align-items: center;
 }
 
 .add-comment input {
-  flex: 1;
+  flex: 10;
+  width: 300px;
   padding: 10px 14px;
   border-radius: 999px;
   border: var(--border);
 }
 
 .add-comment button {
-  padding: 8px 16px;
+  padding: 10px 18px;
   border-radius: 999px;
   border: var(--border);
   background: var(--blue);
   color: white;
   cursor: pointer;
   box-shadow: var(--shadow);
-  transition: all 0.2s;
 }
 
-.add-comment button:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: var(--shadow-lg);
-}
 
-/* ===== HOVER EFFECTS ===== */
-.post-card:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: var(--shadow-lg);
-}
-
-/* ===== TIME ===== */
-.comment small,
-.post-card small {
-  font-size: 11px;
-  opacity: 0.6;
-}
-
-/* ===== MENU DROPDOWN ===== */
-.menu {
+/* ===== FIX MENU POSITION ===== */
+.post-top {
   position: relative;
 }
 
-.menu button {
-  background: none;
-  border: none;
-  font-size: 18px;
-  cursor: pointer;
+.menu {
+  position: absolute;
+  right: -600px;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
+/* ===== MENU ===== */
+
+.menu button {
+  width: 34px;
+  height: 34px;
+ 
+  border: var(--border);
+  background: white;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: var(--shadow);
+  transition: all 0.2s ease;
+}
+
+.menu button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lg);
+  background: #f9fafb;
+}
+
+/* ===== DROPDOWN ===== */
 .dropdown {
   position: absolute;
-  top: 25px;
   right: 0;
-  background: var(--white);
-  border: var(--border);
-  border-radius: 10px;
-  box-shadow: var(--shadow);
-  padding: 6px;
-  z-index: 10;
+  top: 42px;
+  z-index: 999;
+
+  background: white;
+  border: 2px solid var(--dark);
+  border-radius: 12px;
+
+  box-shadow:
+    4px 4px 0px var(--dark),
+    8px 8px 20px rgba(0,0,0,0.08);
+
+  overflow: hidden;
+  min-width: 140px;
+
+  animation: fadeUp 0.2s ease;
 }
 
 .dropdown button {
-  display: block;
   width: 100%;
-  padding: 6px 10px;
-  border: none;
-  background: none;
+  padding: 10px 14px;
   text-align: left;
+  font-weight: 500;
   cursor: pointer;
+  transition: all 0.2s;
+
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+
+  border: var(--border);
+  background: white;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
 }
 
 .dropdown button:hover {
   background: #f3f4f6;
+  padding-left: 18px;
 }
 
-/* ===== TOAST NOTIFICATION ===== */
+/* ===== FIX OVERFLOW ===== */
+.post-card,
+.comment {
+  overflow: visible !important;
+  position: relative;
+  z-index: 1;
+}
+
+
+
+/* ===== BUTTONS ===== */
+
+button {
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lg);
+}
+
+button:active {
+  transform: translate(0, 0);
+  box-shadow: var(--shadow);
+}
+
+
+.comments-toggle-btn {
+  background: var(--blue);
+  color: white;
+  border-radius: 999px;
+  padding: 6px 14px;
+  border: var(--border);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+
+.comments-toggle-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ===== UTIL ===== */
+.deleted {
+  color: #888;
+  font-style: italic;
+}
+
+.no-posts {
+  text-align: center;
+  padding: 40px;
+  opacity: 0.7;
+}
+
+/* ===== EDIT BOX ===== */
+.edit-box textarea,
+.edit-box input {
+  width: 100%;
+  padding: 20px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.edit-box button {
+  margin-right: 6px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ===== TOAST ===== */
 .toast {
   position: fixed;
   bottom: 20px;
@@ -347,135 +495,46 @@
   font-weight: bold;
 }
 
-/* ===== PREMIUM STYLE ===== */
-.create-post select:focus,
+/* ===== CREATE POST TEXTAREA ===== */
+.create-post textarea {
+  width: 750px;
+  min-height: 110px;
+  resize: vertical;
+
+  margin: 10px;
+  padding: 15px;
+  border-radius: 14px;
+  border: 2px solid var(--dark);
+
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+
+  background: #f9fafb;
+
+  box-shadow: var(--shadow);
+  transition: all 0.2s ease;
+}
+
+/* ===== FOCUS STATE ===== */
 .create-post textarea:focus {
   outline: none;
+  background: white;
   border-color: var(--blue);
-  box-shadow: 0 0 8px rgba(0, 112, 243, 0.3);
+
+  box-shadow:
+    4px 4px 0px var(--dark),
+    0 0 0 3px rgba(59,130,246,0.2);
 }
 
-.comment.reply {
-  background: #eef2ff; /* subtle difference for replies */
+/* ===== PLACEHOLDER ===== */
+.create-post textarea::placeholder {
+  color: #6b7280;
+  font-size: 13px;
 }
 
-.vote-box button.active {
-  color: var(--orange);
-}
-
-.reply-btn {
-  background: var(--blue);
-  color: white;
-  border-radius: 999px;
-  padding: 6px 12px;
-  font-size: 12px;
-  cursor: pointer;
-  margin-top: 4px;
-  transition: all 0.2s;
-}
-
-.reply-btn:hover {
+/* ===== HOVER ===== */
+.create-post textarea:hover {
   transform: translate(-1px, -1px);
   box-shadow: var(--shadow-lg);
 }
-
-/* ===== 1) Post & Comments Hide/Show Button ===== */
-.toggle-comments {
-  background: #eee;
-  border: none;
-  padding: 4px 8px;
-  font-size: 12px;
-  cursor: pointer;
-  border-radius: 6px;
-  margin: 5px 0;
-  transition: background 0.2s;
-}
-
-.toggle-comments:hover {
-  background: #ddd;
-}
-
-/* ===== 2) Select Route Dropdown in Create Post ===== */
-.create-post select {
-  width: 100%;
-  padding: 8px 12px;
-  border-radius: 6px;
-  border: 1px solid #aaa;
-  background: #f9f9f9;
-  font-size: 14px;
-  cursor: pointer;
-  transition: all 0.2s;
-  appearance: none; /* remove default arrow */
-}
-
-.create-post select:hover {
-  background: #f0f0f0;
-  border-color: #888;
-}
-
-.create-post select:focus {
-  outline: none;
-  border-color: #2196f3;
-  box-shadow: 0 0 6px rgba(33, 150, 243, 0.3);
-}
-
-/* ===== 3) Filter Route Dropdown ===== */
-.route-filter {
-  padding: 6px 10px;
-  border-radius: 6px;
-  border: 1px solid #aaa;
-  background: #fff;
-  font-size: 14px;
-  cursor: pointer;
-  transition: all 0.2s;
-  appearance: none;
-}
-
-.route-filter:hover {
-  border-color: #888;
-}
-
-.route-filter:focus {
-  outline: none;
-  border-color: #2196f3;
-  box-shadow: 0 0 6px rgba(33, 150, 243, 0.3);
-}
-
-/* ===== COLLAPSE / EXPAND BUTTON ===== */
-.toggle-btn {
-  background: #f0f0f0;
-  border: none;
-  padding: 4px 8px;
-  font-size: 12px;
-  cursor: pointer;
-  border-radius: 6px;
-  margin: 5px 0;
-  transition: background 0.2s;
-}
-
-.toggle-btn:hover {
-  background: #e0e0e0;
-}
-
-/* ===== UNIFIED SELECT DROPDOWN ===== */
-.select-dropdown {
-  padding: 6px 10px;
-  border-radius: 6px;
-  border: 1px solid #aaa;
-  background: #fff;
-  font-size: 14px;
-  cursor: pointer;
-  transition: all 0.2s;
-  appearance: none;
-}
-
-.select-dropdown:hover {
-  border-color: #888;
-}
-
-.select-dropdown:focus {
-  outline: none;
-  border-color: #2196f3;
-  box-shadow: 0 0 6px rgba(33, 150, 243, 0.3);
-}
-

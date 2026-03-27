@@ -21,7 +21,7 @@ export default function Footer() {
         <Link to="/explore">Explore</Link> 
         <Link to="/community">Community</Link>
         <Link to="/about">About</Link>
-        <Link to="/contact">Contact</Link>
+         {/*<Link to="/contact">Contact</Link> */}
         </div>
 
         {/* RIGHT */}

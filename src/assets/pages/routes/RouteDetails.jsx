@@ -1,6 +1,8 @@
-// RouteDetails.jsx
 import "./RouteDetails.css";
 import { useParams, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { useLocation } from "react-router-dom";
+import { destinationsData } from "../../data/destinations.js";
 
 import Footer from "../home/Footer.jsx";
 
@@ -8,115 +10,143 @@ export default function RouteDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  // ✅ MOCK DATA (can replace later with API)
-  const data = {
-    "mall-of-asia": {
-      name: "Mall of Asia",
-      description: "A large shopping mall located in Pasay, known for its seaside view and entertainment complex.",
-      routes: [
-        {
-          type: "Fastest",
-          fare: 50,
-          time: "45 mins",
-          steps: [
-            "Ride MRT Cubao → Taft Avenue",
-            "Walk to jeep terminal",
-            "Ride jeep to MOA",
-          ]
-        },
-        {
-          type: "Cheapest",
-          fare: 30,
-          time: "60 mins",
-          steps: [
-            "Ride bus to Taft",
-            "Ride jeep to MOA",
-          ]
-        }
-      ]
-    },
+  const place = destinationsData[id];
 
-    "intramuros": {
-      name: "Intramuros",
-      description: "Historic walled city in Manila, home to Spanish-era architecture.",
-      routes: [
-        {
-          type: "Best Route",
-          fare: 40,
-          time: "50 mins",
-          steps: [
-            "Ride LRT to Central Terminal",
-            "Walk 10 mins to Intramuros",
-          ]
-        }
-      ]
-    }
-  };
+  const location = useLocation(); // 1️⃣ get location
 
-  const place = data[id];
+const queryParams = new URLSearchParams(location.search); // 2️⃣ parse URL
+
+const initialFrom = queryParams.get("from") || ""; // 3️⃣ extract value
+
+const [from, setFrom] = useState(initialFrom); // 4️⃣ THEN use it
 
   if (!place) return <h2 className="center">Location not found</h2>;
 
+ const origins = [
+  "cubao",
+  "fairview",
+  "taft",
+  "pasay",
+  "bgc",
+  "monumento",
+  "sm-north"
+];
+
+
+  const filteredRoutes = from
+    ? place.routes.filter(r => r.from === from)
+    : place.routes;
+
+    const bestRoute = [...filteredRoutes].sort((a, b) => a.fare - b.fare)[0];
+
+const fastestRoute = [...filteredRoutes].sort(
+  (a, b) => parseInt(a.time) - parseInt(b.time)
+)[0];
+
   return (
-    <div className="page route-page">
+    <div className="route-premium-page">
 
       <div className="container">
 
-        {/* 🏛 HEADER */}
-        <section className="route-header">
-          <h1>{place.name}</h1>
-          <p>{place.description}</p>
-        </section>
+        {/* 🔥 HERO FIXED */}
+        <div className="rp-hero-fixed">
+          <img src={place.image} alt={place.name} />
+          <div className="rp-hero-overlay">
+            <h1>{place.name}</h1>
+            <p>{place.description}</p>
+          </div>
+        </div>
 
-        {/* 🚍 ROUTES */}
-        <section className="route-options">
+        {/* FROM */}
+        <div className="rp-from-box card">
+          <label>Where are you coming from?</label>
+          <select value={from} onChange={(e)=>setFrom(e.target.value)}>
+            <option value="">Select origin</option>
+            {origins.map(o => <option key={o}>{o}</option>)}
+          </select>
+        </div>
 
-          <h2>Available Routes</h2>
+        {/* LANDMARKS */}
+        <div className="rp-section">
+          <h3>Key Landmarks</h3>
+          <div className="rp-pill-wrap">
+            {place.landmarks.map(l => (
+              <span key={l} className="rp-pill">{l}</span>
+            ))}
+          </div>
+        </div>
 
-          {place.routes.map((r, i) => (
-            <div className="route-card" key={i}>
+        {/* ROUTES */}
+        <div className="rp-section">
 
-              <h3>{r.type}</h3>
-              <p>Fare: ₱{r.fare}</p>
-              <p>Time: {r.time}</p>
+          <h2>How to Get There</h2>
 
-              <ul>
-                {r.steps.map((step, index) => (
-                  <li key={index}>{step}</li>
-                ))}
-              </ul>
+          {filteredRoutes.map((r, i) => (
+            <div key={i} className="rp-route-card">
+
+<div className="rp-route-header">
+  <h3>{r.type}</h3>
+  <span className="rp-price">₱{r.fare} • {r.time}</span>
+</div>
+              {/* ✅ BULLETPROOF STEPS */}
+<div className="rp-steps">
+  {r.steps?.map((step, idx) => {
+
+    const isString = typeof step === "string";
+
+    return (
+      <div key={idx} className="rp-step">
+
+        <div className="rp-step-number">{idx + 1}</div>
+
+        <div className="rp-step-content">
+
+          <h4>{isString ? step : step.title}</h4>
+
+          {!isString && (
+            <>
+              <p>{step.desc}</p>
+
+              <div className="rp-step-meta">
+                <span>💸  {step.fare}</span>
+                <span>   ⏱ {step.time}</span>
+              </div>
+            </>
+          )}
+
+        </div>
+
+      </div>
+    );
+  })}
+</div>
 
             </div>
           ))}
 
-        </section>
+        </div>
 
-        {/* 🔁 SIMILAR */}
-        <section className="similar">
+        {/* MAP */}
+        <div className="rp-map card">
+          <iframe src={place.map}></iframe>
+        </div>
 
-          <h2>People also look for</h2>
-
-          <div className="similar-grid">
-
-            {["Rizal Park", "National Museum", "Binondo"].map((s, i) => (
-              <div
-                key={i}
-                className="similar-card"
-                onClick={() => navigate(`/route/${s.toLowerCase().replace(/\s/g, "-")}`)}
-              >
-                <div className="dest-img"></div>
-                <p>{s}</p>
-              </div>
-            ))}
-
-          </div>
-
-        </section>
+        {/* COMMUNITY */}
+        <div className="rp-community">
+<button
+  className="btn"
+  onClick={() => {
+    navigate(`/community?route=${id}`);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }}
+>
+  View Community Tips
+</button>
+        </div>
 
       </div>
 
       <Footer />
-
     </div>
   );
 }

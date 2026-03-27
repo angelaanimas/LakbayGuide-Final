@@ -34,7 +34,7 @@ export default function App() {
         <Route path="/explore" element={<Explore />} />
         <Route path="/community" element={<Community />} />
         <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
+       {/* <Route path="/contact" element={<Contact />} /> /*}
 
         
         {/* ✅ AUTH ROUTES (THIS WAS MISSING) */}
