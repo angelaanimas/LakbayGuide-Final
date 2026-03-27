@@ -1,274 +1,221 @@
-/* PAGE LAYOUT */
+/* ===== PAGE ===== */
 .about-page {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+  background: #151312;
+  color: white;
 }
 
-.about-content {
-  flex: 1;
-  padding-top: 40px;
-  position: relative; /* ✅ ADDED for decor */
-}
-
-/* HERO */
-.about-hero {
+/* ===== HEADER ===== */
+.about-header {
+  padding: 100px;
   text-align: center;
-  max-width: 700px;
-  margin: 0 auto 80px auto; /* ✅ INCREASED spacing */
+
+  background: #151312;
+
+  overflow: hidden;
 }
 
-/* GRID */
+/* GLOW BACKGROUND */
+.about-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+
+  pointer-events: none;
+}
+
+/* FLOATING STARS */
+.about-header::after {
+  content: "✦ ✧ ✦ ✧ ✦";
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  font-size: 22px;
+  letter-spacing: 10px;
+
+  color: var(--accent);
+  opacity: 0.2;
+
+  animation: floatStars 6s ease-in-out infinite;
+}
+
+/* TITLE */
+.about-header h1 {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 56px;
+  letter-spacing: 2px;
+
+  margin-bottom: 10px;
+
+  position: relative;
+  z-index: 2;
+}
+
+/* DESCRIPTION */
+.about-header p {
+  max-width: 600px;
+  margin: 0 auto;
+
+  opacity: 0.75;
+  font-size: 15px;
+
+  position: relative;
+  z-index: 2;
+}
+
+/* ===== SECTION ===== */
+.about-section {
+  position: relative;
+  padding: 80px 0;
+
+  background: #151312;
+
+  overflow: hidden;
+}
+
+/* FLOATING STARS */
+.about-section::before,
+.about-section::after {
+  content: "✦ ✧ ✦ ✧ ✦";
+  position: absolute;
+  font-size: 22px;
+  letter-spacing: 10px;
+
+  color: var(--accent);
+  opacity: 0.2;
+
+  animation: floatStars 8s ease-in-out infinite;
+}
+
+.about-section::before {
+  top: 20px;
+  left: 10%;
+}
+
+.about-section::after {
+  bottom: 20px;
+  right: 10%;
+  animation-delay: 3s;
+}
+
+/* ===== GRID ===== */
 .about-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 40px; /* ✅ INCREASED */
-  margin-bottom: 100px; /* ✅ INCREASED */
-}
-
-/* CARD */
-.about-card {
-  background: white;
-  padding: 30px;
-  border-radius: 20px;
-  border: var(--border);
-  box-shadow: var(--shadow);
-  transition: all 0.25s ease;
-}
-
-.about-card:hover {
-  transform: rotate(-1deg) scale(1.05); /* ✅ UPDATED HOVER */
-  box-shadow: var(--shadow-lg);
-}
-
-/* TEAM */
-.team-section {
-  text-align: center;
-  margin-bottom: 120px; /* ✅ FIX FOOTER SPACE */
-}
-
-.team-title {
-  margin-bottom: 40px;
-}
-
-/* HACKER */
-.team-top {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 50px;
-}
-
-/* GRID */
-.team-grid {
-  display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
+  gap: 28px;
+  margin-top: 40px;
 }
 
-/* CARD */
-.team-card {
-  position: relative; /* ✅ for sticker */
-  background: white;
-  border: var(--border);
-  border-radius: 20px;
-  padding: 20px;
+/* ===== CARD ===== */
+.about-card {
+  background: #151312;
+  border: 2px solid var(--primary);
 
-  box-shadow: var(--shadow);
-  transition: all 0.25s ease;
-  cursor: pointer; /* ✅ ADDED */
+  border-radius: 30px 10px 30px 10px;
+
+  overflow: hidden;
+
+  transition: all 0.3s ease;
+
+  box-shadow: 0 0 20px rgba(110,255,0,0.2);
+
+  position: relative;
 }
 
-.team-card:hover {
-  transform: rotate(-2deg) scale(1.05); /* ✅ FUN HOVER */
-  box-shadow: var(--shadow-lg);
-}
+/* STAR ACCENT */
+.about-card::before {
+  content: "✦";
+  position: absolute;
+  top: 10px;
+  right: 14px;
 
-.team-card:nth-child(2) .sticker {
-  background: var(--blue);
-}
-
-.team-card:nth-child(3) .sticker {
-  background: var(--red);
+  font-size: 14px;
+  color: var(--primary);
+  opacity: 0.7;
 }
 
 /* IMAGE */
-.team-img {
+.about-img {
+  height: 180px;
+  overflow: hidden;
+}
+
+.about-img img {
   width: 100%;
-  height: 140px;
+  height: 100%;
   object-fit: cover;
-  background: #ddd;
-  border-radius: 12px;
-  margin-bottom: 10px;
+
+  transition: 0.4s;
 }
 
-/* ROLE */
-.role {
-  color: var(--blue);
-  font-weight: bold;
+/* CONTENT */
+.about-content {
+  padding: 20px;
+  text-align: center;
 }
 
-/* CLICK HINT */
-.click-hint {
+.about-content h3 {
+  margin-bottom: 4px;
+}
+
+.about-content span {
+  color: rgba(255, 87, 205, 0.712);
+  font-size: 13px;
+  font-weight: bolder;
+}
+
+.about-content p {
+  font-size: 14px;
+  margin: 10px 0;
+  opacity: 0.8;
+}
+
+.about-content small {
   font-size: 12px;
   opacity: 0.6;
 }
 
-/* STICKER */
-.sticker {
-  width: 30px;
-  height: 30px;
-  background: var(--yellow);
-  border-radius: 50%;
-  position: absolute;
-  top: -10px;
-  right: -10px;
-  border: 2px solid #1E293B;
+/* HOVER */
+.about-card:hover {
+  transform: translateY(-8px) rotate(1deg);
+
+  box-shadow:
+    0 0 35px var(--primary),
+    6px 6px 0px var(--secondary);
 }
 
-/* VARIANTS */
-.team-card:nth-child(2) .sticker {
-  background: var(--blue);
+.about-card:hover img {
+  transform: scale(1.08);
 }
 
-.team-card:nth-child(3) .sticker {
-  background: var(--red);
+/* ===== ANIMATION ===== */
+@keyframes floatStars {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
 }
 
-/* SCROLL ANIMATION */
-.reveal {
+.pop {
   opacity: 0;
-  transform: translateY(40px);
-  transition: all 0.6s ease;
+  animation: popIn 0.5s ease forwards;
 }
 
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0);
+@keyframes popIn {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
 }
 
-/* DECOR */
-.about-page::before {
-  content: "";
-  position: absolute;
-  width: 250px;
-  height: 250px;
-  background: var(--yellow);
-  border-radius: 50%;
-  opacity: 0.15;
-  top: 150px;
-  left: -80px;
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-.about-page::after {
-  content: "";
-  position: absolute;
-  width: 200px;
-  height: 200px;
-  background: var(--red);
-  border-radius: 50%;
-  opacity: 0.15;
-  bottom: 150px;
-  right: -60px;
-}
-
-.about-content::after {
-  content: "";
-  position: absolute;
-  width: 120px;
-  height: 120px;
-  background: var(--blue);
-  border-radius: 20px;
-  opacity: 0.1;
-  top: 400px;
-  right: 100px;
-}
-
-/* FORMAL CARD (NEW) */
-.about-card.formal {
-  background: white;
-  padding: 30px;
-  border-radius: 20px;
-  border: var(--border);
-
-  box-shadow: var(--shadow);
-  transition: all 0.2s ease;
-}
-
-/* ✅ MORE PROFESSIONAL HOVER */
-.about-card.formal:hover {
-  transform: translateY(-4px);
-  box-shadow: 8px 8px 0px #1E293B;
-}
-
-/* TEAM CARD BASE */
-.team-card {
-  position: relative;
-  background: white;
-  border: var(--border);
-  border-radius: 20px;
-  padding: 20px;
-
-  box-shadow: var(--shadow);
-  transition: all 0.25s ease;
-  cursor: pointer;
-}
-
-/* KEEP FUN HOVER */
-.team-card:hover {
-  transform: rotate(-2deg) scale(1.05);
-  box-shadow: var(--shadow-lg);
-}
-
-/* CONTACT */
-.contact {
-  font-size: 13px;
-  margin-top: 8px;
-}
-
-.contact a {
-  color: var(--blue);
-  text-decoration: none;
-}
-
-.contact a:hover {
-  text-decoration: underline;
-}
-
-/* ===== UNIQUE STICKERS ===== */
-
-/* Hacker */
-.team-card.hacker .sticker {
-  background: var(--yellow);
-  top: -10px;
-  right: -10px;
-}
-
-/* Hipster */
-.team-card.hipster .sticker {
-  background: var(--blue);
-  bottom: -10px;
-  right: -10px;
-}
-
-/* Hustler */
-.team-card.hustler .sticker {
-  background: var(--red);
-  bottom: -10px;
-  right: -10px;
-}
-
-/* Hound */
-.team-card.hound .sticker {
-  background: #10B981; /* green */
-  bottom: -10px;
-  right: -10px;
-}
-
-/* STICKER BASE */
-.sticker {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  position: absolute;
-  border: 2px solid #1E293B;
+@media (max-width: 600px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
 }

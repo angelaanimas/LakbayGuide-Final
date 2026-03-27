@@ -391,7 +391,7 @@ const saveCommentEdit = async (commentId) => {
 
 
 {post.deleted ? (
-  <p>[post is deleted]</p>
+  <p className="deleted">[post is deleted]</p>
 ) : editingPostId === post.id ? (
   <div className="edit-box">
     <textarea
@@ -472,7 +472,7 @@ const saveCommentEdit = async (commentId) => {
 
 
 {c.deleted ? (
-  <p>[comment is deleted]</p>
+  <p className="deleted">[comment is deleted]</p>
 ) : editingCommentId === c.id ? (
   <div className="edit-box">
     <input

@@ -2,7 +2,7 @@ export const destinationsData = {
 
   "mall-of-asia": {
     name: "Mall of Asia",
-    image: "/images/moa.jpg",
+    image: "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-674x446/07/36/72/36.jpg",
     description: "Seaside destination with shopping and sunset views.",
     landmarks: ["MOA Globe", "MOA Arena", "Seaside Bay"],
     map: "https://www.google.com/maps?q=mall+of+asia&output=embed",
@@ -68,7 +68,7 @@ export const destinationsData = {
 
   "intramuros": {
     name: "Intramuros",
-    image: "/images/intramuros.jpg",
+    image: "https://www.tripsavvy.com/thmb/NOylj8BEgIl78j3rNc291l3AeJ8=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/entrance-to-the-old-fort-santiago-intramuros-manila-luzon-philippines-southeast-asia-asia-515035601-591ae8a85f9b58f4c0be8a6e-092b16c0bac0438e983cfd0a8944107e.jpg",
     description: "Historic walled city in Manila.",
     landmarks: ["Fort Santiago", "San Agustin Church"],
     map: "https://www.google.com/maps?q=intramuros&output=embed",

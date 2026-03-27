@@ -131,7 +131,6 @@
   width: 95%;
   border-radius: 14px;
   border: 2px solid #d1d5db;
-  background: #f9fafb;
   font-size: 14px;
 
   transition: all 0.25s ease;
@@ -472,6 +471,7 @@ button:active {
   margin-bottom: 6px;
   border-radius: 8px;
   border: 1px solid #ccc;
+
 }
 
 .edit-box button {
@@ -520,8 +520,6 @@ button:active {
 .create-post textarea:focus {
   outline: none;
   background: white;
-  border-color: var(--blue);
-
   box-shadow:
     4px 4px 0px var(--dark),
     0 0 0 3px rgba(59,130,246,0.2);
@@ -537,4 +535,169 @@ button:active {
 .create-post textarea:hover {
   transform: translate(-1px, -1px);
   box-shadow: var(--shadow-lg);
+}
+
+/* ===== PAGE DARK THEME ===== */
+.community-page {
+  background-color: #151312;
+  background-image: radial-gradient(#ffffff12 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* ===== LAYOUT POLISH ===== */
+.community-layout {
+  gap: 24px;
+  padding: 30px 20px 120px;
+}
+
+/* ===== SIDEBAR (FEATURED) ===== */
+.top-tips {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ===== FILTER BAR ===== */
+.community-filters button {
+  background: rgba(255,255,255,0.05);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.community-filters button.active {
+  background: #6eff00;
+  color: #151312;
+}
+
+/* ===== CREATE POST ===== */
+.create-post {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* FIX SELECT OPTIONS */
+.select-dropdown option {
+  color: black;
+}
+
+/* ===== POST CARD ===== */
+.post-card {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.08);
+
+  transition: all 0.25s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+/* ===== VOTE ===== */
+.vote-box button {
+  font-size: 16px;
+}
+
+/* ACTIVE VOTE */
+.active-vote {
+  background: #6eff00 !important;
+  color: #151312 !important;
+  border-radius: 6px;
+}
+
+/* ===== ROUTE TAG ===== */
+.route-tag {
+  background: #6eff00;
+  color: #151312;
+}
+
+/* ===== COMMENTS ===== */
+.comment {
+  background: rgba(255,255,255,0.04);
+  border-radius: 10px;
+}
+
+/* ===== MENU FIX (CRITICAL — YOUR MENU WAS BREAKING) ===== */
+.menu {
+  right: -600px !important; /* instead of -600px */
+}
+
+/* ===== DROPDOWN ===== */
+.dropdown {
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.dropdown button:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+/* ===== TEXT VISIBILITY ===== */
+.post-card,
+.comment,
+.post-meta,
+.comment-body {
+  color: #ffffff;
+}
+
+/* ===== NO POSTS ===== */
+.no-posts {
+  color: rgba(255,255,255,0.7);
+}
+
+/* ===== TOAST ===== */
+.toast {
+  background: black;
+  color: white;
+}
+
+/* ===== SMOOTH FEEL ===== */
+button {
+  transition: all 0.2s ease;
+}
+
+.deleted {
+  color: #888;
+  font-style: italic;
+  opacity: 0.7;
+}
+
+--------------
+
+/* ===== GLOBAL REFINEMENT LAYER ===== */
+
+/* unify text */
+.community-page {
+  color: #ffffff;
+}
+
+
+
+/* ===== ROUTE TAG (MORE CONSISTENT) ===== */
+.route-tag {
+  background: rgba(110,255,0,0.2);
+  color: #6eff00;
+  border: 1px solid rgba(110,255,0,0.3);
+}
+
+/* ===== COMMENTS ===== */
+.comment {
+  background: rgba(255,255,255,0.03);
+  border-left: 3px solid #6eff00;
+}
+
+
+.dropdown button:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+
+.active-vote {
+  background: linear-gradient(135deg, #6eff00, #ff26b9);
+  color: #151312;
 }
